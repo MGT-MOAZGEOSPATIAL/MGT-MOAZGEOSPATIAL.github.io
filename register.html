@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VW08S40EZ3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VW08S40EZ3');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07090b" />
+<title>MGT | تسجيل دبلومة GIS</title>
+<link rel="icon" href="icon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07090b;color:#f5ead2;font-family:Cairo,sans-serif;min-height:100vh;padding:24px 16px 40px}
+.card{max-width:560px;margin:auto;background:linear-gradient(160deg,#10131a,#0a0c10);border:1px solid #c9a227;border-radius:24px;padding:28px 24px;box-shadow:0 0 40px rgba(201,162,39,.18)}
+.logo{display:block;width:150px;height:150px;object-fit:contain;margin:0 auto 8px}
+h1{font-family:'Aref Ruqaa',serif;text-align:center;color:#e8c766;margin:4px 0;font-size:30px}
+.sub{text-align:center;color:#cfc4a5;margin:0 0 20px;line-height:1.9}
+label{display:block;margin:14px 0 6px;font-weight:600}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #3a3f4a;background:#141821;color:#fff;font-family:Cairo,sans-serif;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid #c9a227;border-color:#c9a227}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#b8912a,#e8c766);color:#171205;font-family:Cairo,sans-serif;font-size:18px;font-weight:800;cursor:pointer}
+.note{text-align:center;color:#a99f83;font-size:14px;line-height:1.9;margin-top:14px}
+.slogan{font-family:'Aref Ruqaa',serif;text-align:center;color:#e8c766;font-size:20px;margin-top:20px}
+a{color:#e8c766}
+</style>
+</head>
+<body>
+<main class="card">
+<img class="logo" src="icon.svg" alt="MGT" />
+<h1>تسجيل دبلومة GIS</h1>
+<p class="sub">16 مستوى تطبيقي على ArcGIS Pro — 66 ساعة عملي — 3 شهادات<br>أوفلاين 3000 جنيه / أونلاين لايڤ 2500 جنيه — الحجز بـ 400 جنيه</p>
+<form id="f">
+<label>الاسم بالكامل *</label>
+<input name="name" required autocomplete="name" />
+<label>رقم الموبايل (واتساب) *</label>
+<input name="phone" required inputmode="tel" autocomplete="tel" />
+<label>الإيميل</label>
+<input name="email" type="email" autocomplete="email" />
+<label>المحافظة *</label>
+<input name="gov" required />
+<label>طريقة الحضور *</label>
+<select name="mode" required>
+<option value="">اختر…</option>
+<option>أونلاين لايڤ تفاعلي</option>
+<option>أوفلاين</option>
+</select>
+<label>رقم عملية تحويل جدية الحجز (لو حوّلت)</label>
+<input name="op" inputmode="numeric" />
+<label>ملاحظات</label>
+<textarea name="notes" rows="3"></textarea>
+<button type="submit">إرسال التسجيل واتساب</button>
+</form>
+<p class="note">بالضغط على إرسال هيتفتح واتساب برسالة جاهزة فيها بياناتك، ابعتها وبكده تسجيلك وصلنا.<br><a href="./">رجوع لموقع MGT</a></p>
+<p class="slogan">كل متر أرض ليه قصة… وإحنا بنقراها في MGT</p>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+e.preventDefault();
+var d=new FormData(this);
+var lines=['تسجيل جديد في دبلومة GIS — MGT',
+'الاسم: '+d.get('name'),
+'الموبايل: '+d.get('phone')];
+if(d.get('email'))lines.push('الإيميل: '+d.get('email'));
+lines.push('المحافظة: '+d.get('gov'));
+lines.push('طريقة الحضور: '+d.get('mode'));
+if(d.get('op'))lines.push('رقم عملية التحويل: '+d.get('op'));
+if(d.get('notes'))lines.push('ملاحظات: '+d.get('notes'));
+window.open('https://wa.me/201201897123?text='+encodeURIComponent(lines.join('\n')),'_blank');
+});
+</script>
+</body>
+</html>
